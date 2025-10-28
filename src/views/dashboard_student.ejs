@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/public/css/styles.css"/>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <div class="container">
+    <h2>Welcome</h2>
+    <div class="grid">
+      <div class="card">My Allocations: <strong><%= stats.allocations %></strong></div>
+      <div class="card">My Payments: <strong><%= stats.payments %></strong></div>
+      <div class="card">My Tickets: <strong><%= stats.tickets %></strong></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Rooms</title>
+  <link rel="stylesheet" href="/public/css/styles.css"/>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <div class="container">
+    <h2>Rooms</h2>
+    <table>
+      <thead>
+        <tr><th>No.</th><th>Type</th><th>Capacity</th><th>Occupied</th><th>Available</th><th>Price</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <% rooms.forEach(r => { %>
+          <tr>
+            <td><%= r.number %></td>
+            <td><%= r.type %></td>
+            <td><%= r.capacity %></td>
+            <td><%= r.occupied %></td>
+            <td><%= r.available %></td>
+            <td>$<%= r.price %></td>
+            <td>
+              <% if (user.role === 'student') { %>
+                <% if (r.available > 0) { %>
+                  <form method="post" action="/allocations"><input type="hidden" name="room_id" value="<%= r.id %>"/><button>Request</button></form>
+                <% } else { %>
+                  Full
+                <% } %>
+              <% } else { %>
+                <form method="post" action="/rooms/<%= r.id %>/delete" onsubmit="return confirm('Delete room?')"><button>Delete</button></form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

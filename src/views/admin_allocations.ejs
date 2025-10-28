@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Manage Allocations</title>
+  <link rel="stylesheet" href="/public/css/styles.css"/>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <div class="container">
+    <h2>Pending Allocation Requests</h2>
+    <table>
+      <thead><tr><th>Student</th><th>Room</th><th>Requested At</th><th>Action</th></tr></thead>
+      <tbody>
+        <% pending.forEach(p => { %>
+          <tr>
+            <td><%= p.student_name %></td>
+            <td><%= p.room_number %></td>
+            <td><%= p.created_at %></td>
+            <td>
+              <form method="post" action="/admin/allocations/<%= p.id %>/approve" style="display:inline"><button>Approve</button></form>
+              <form method="post" action="/admin/allocations/<%= p.id %>/reject" style="display:inline"><button>Reject</button></form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

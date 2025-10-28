@@ -1,0 +1,18 @@
+<nav style="display:flex; gap:12px; align-items:center; padding:10px; background:#0d6efd; color:white;">
+  <a href="/dashboard" style="color:white; text-decoration:none; font-weight:bold;">E-Hostel</a>
+  <% if (user) { %>
+    <a href="/rooms" style="color:white; text-decoration:none;">Rooms</a>
+    <a href="/my/allocations" style="color:white; text-decoration:none;">My Allocations</a>
+    <a href="/tickets" style="color:white; text-decoration:none;">Tickets</a>
+    <a href="/payments" style="color:white; text-decoration:none;">Payments</a>
+    <% if (user.role === 'admin') { %>
+      <a href="/admin/allocations" style="color:white; text-decoration:none;">Manage Allocations</a>
+    <% } %>
+    <form action="/logout" method="post" style="margin-left:auto;">
+      <button type="submit">Logout (<%= user.name %>)</button>
+    </form>
+  <% } else { %>
+    <a href="/login" style="color:white; text-decoration:none; margin-left:auto;">Login</a>
+    <a href="/register" style="color:white; text-decoration:none;">Register</a>
+  <% } %>
+</nav>

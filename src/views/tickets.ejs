@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Tickets</title>
+  <link rel="stylesheet" href="/public/css/styles.css"/>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <div class="container">
+    <h2>Tickets</h2>
+    <% if (!isAdmin) { %>
+      <form method="post" action="/tickets" class="card">
+        <label>Title<input name="title" required /></label>
+        <label>Description<textarea name="description"></textarea></label>
+        <button type="submit">Submit</button>
+      </form>
+    <% } %>
+
+    <table>
+      <thead><tr><th>Title</th><th>Status</th><th>Created</th><th>Updated</th><th>Action</th></tr></thead>
+      <tbody>
+        <% tickets.forEach(t => { %>
+          <tr>
+            <td><%= t.title %></td>
+            <td><%= t.status %></td>
+            <td><%= t.created_at %></td>
+            <td><%= t.updated_at || '-' %></td>
+            <td>
+              <% if (isAdmin) { %>
+                <form method="post" action="/tickets/<%= t.id %>/open" style="display:inline"><button>Open</button></form>
+                <form method="post" action="/tickets/<%= t.id %>/in_progress" style="display:inline"><button>In Progress</button></form>
+                <form method="post" action="/tickets/<%= t.id %>/closed" style="display:inline"><button>Close</button></form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
